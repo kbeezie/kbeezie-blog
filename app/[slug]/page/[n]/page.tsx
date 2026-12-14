@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/config";
 import { getAllPosts, getBySlug } from "@/lib/content";
 import { splitParts } from "@/lib/pagination";
 import { renderMarkdown } from "@/lib/markdown";
@@ -5,7 +6,7 @@ import { Pagination } from "@/components/Pagination";
 import { TechnicalAudit } from "@/components/TechnicalAudit";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { SITE } from "@/lib/config";
+import { DiscussionLink } from "@/components/DiscussionLink";
 
 export const dynamicParams = false;
 
@@ -52,6 +53,7 @@ export default async function Section({ params }: {
         </header>
         <div className="entry-content" dangerouslySetInnerHTML={{ __html: html }} />
         {page.audit && current === total && <TechnicalAudit audit={page.audit} />}
+        {page.discussion && <DiscussionLink discussion={page.discussion} />}
       </article>
 
       <Pagination slug={page.slug} current={current} total={total} />

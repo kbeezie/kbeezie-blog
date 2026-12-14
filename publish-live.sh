@@ -11,6 +11,8 @@ set -a
 source .env
 set +a
 
+rm -rf out
+
 npm run build
 
 if [[ ! -d out ]]; then
