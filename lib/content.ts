@@ -27,8 +27,8 @@ export type Post = {
   slug: string;
   title: string;
   date: string;
-  discussion?: number;
   updated?: string;
+  discussion?: number;
   summary?: string;
   category?: string;
   tags: string[];
@@ -62,8 +62,8 @@ function readDir(dir: string, type: "post" | "page"): Post[] {
   slug: file.replace(/\.md$/, ""),
   title: data.title ?? "",
   date: asDateString(data.date) ?? "",
-  discussion: data.discussion ?? undefined,
   updated: asDateString(data.updated),
+  discussion: data.discussion ?? undefined,
   summary: data.summary ?? "",
   category: data.category,
   tags: data.tags ?? [],

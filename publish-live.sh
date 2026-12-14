@@ -13,6 +13,10 @@ set +a
 
 npm run build
 
+if [[ ! -d out ]]; then
+  echo "ABORT: build did not produce out/ (export mode off?)" >&2
+  exit 1
+fi
 # Refuse to deploy a build that would block indexing or point off-domain.
 if grep -rq "noindex, nofollow" out --include="*.html"; then
   echo "ABORT: noindex meta found in build output" >&2

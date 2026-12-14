@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE } from "@/lib/config";
 import { getAllPosts, getAllPages, getBySlug } from "@/lib/content";
 import { splitParts } from "@/lib/pagination";
 import { renderMarkdown } from "@/lib/markdown";
@@ -8,7 +9,6 @@ import { ArchiveNotice } from "@/components/ArchiveNotice";
 import { notFound } from "next/navigation";
 import { DiscussionLink } from "@/components/DiscussionLink";
 import type { Metadata } from "next";
-import { SITE } from "@/lib/config";
 
 export const dynamicParams = false;
 
@@ -61,10 +61,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </div>
           )}
         </header>
-{page.archived && (
-  <ArchiveNotice archived={page.archived} date={page.date} />
-)}
-
+        {page.archived && (
+          <ArchiveNotice archived={page.archived} date={page.date} />
+        )}
         <div className="entry-content" dangerouslySetInnerHTML={{ __html: html }} />
         {page.audit && parts.length <= 1 && <TechnicalAudit audit={page.audit} />}
         {page.discussion && <DiscussionLink discussion={page.discussion} />}

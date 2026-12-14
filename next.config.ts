@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  allowedDevOrigins: ['192.168.1.14'],
   turbopack: {
     rules: {
       "*.css": {
@@ -13,7 +14,6 @@ const nextConfig: NextConfig = {
     },
   },
 };
-module.exports = {
-  allowedDevOrigins: ['192.168.1.14'],
-}
+
 export default nextConfig;
+
