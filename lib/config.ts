@@ -4,4 +4,5 @@ export const SITE = {
   tagline: "There's no place like ::1",
   description: "Nginx, PHP, and server administration tutorials for developers and sysadmins.",
   url: "https://kbeezie.com",
+  github: "kbeezie/kbeezie-blog",
 };

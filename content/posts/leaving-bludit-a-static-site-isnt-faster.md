@@ -1,6 +1,7 @@
 ---
 title: "Leaving Bludit: A Static Site Isn't a Faster Site"
 date: "2026-12-14"
+discussion: 1
 summary: "kbeezie.com left Bludit for a static Next.js export — not for speed, but for a smaller attack surface, less maintenance, and tooling I could stop fighting."
 category: "discussion"
 tags: [bludit, development, security]

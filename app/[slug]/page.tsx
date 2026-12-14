@@ -6,6 +6,7 @@ import { Pagination } from "@/components/Pagination";
 import { TechnicalAudit } from "@/components/TechnicalAudit";
 import { ArchiveNotice } from "@/components/ArchiveNotice";
 import { notFound } from "next/navigation";
+import { DiscussionLink } from "@/components/DiscussionLink";
 import type { Metadata } from "next";
 import { SITE } from "@/lib/config";
 
@@ -66,6 +67,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
         <div className="entry-content" dangerouslySetInnerHTML={{ __html: html }} />
         {page.audit && parts.length <= 1 && <TechnicalAudit audit={page.audit} />}
+        {page.discussion && <DiscussionLink discussion={page.discussion} />}
         {isPublished && page.tags.length > 0 && (
           <footer className="entry-footer">
             <span className="tags-links">

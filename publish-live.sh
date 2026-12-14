@@ -22,14 +22,10 @@ if grep -rq "bench.kbeezie.com" out --include="*.html" out/sitemap.xml; then
   echo "ABORT: bench.kbeezie.com still referenced in output" >&2
   exit 1
 fi
-
-# Positive check: the production origin must actually be present.
 if ! grep -q "https://kbeezie.com/" out/sitemap.xml; then
   echo "ABORT: production origin missing from sitemap" >&2
   exit 1
 fi
-
-# Catch a single-slash URL (https:/kbeezie.com) that no negative check sees.
 if grep -rq "https:/kbeezie" out --include="*.html" out/sitemap.xml; then
   echo "ABORT: malformed single-slash URL in output" >&2
   exit 1
@@ -43,3 +39,18 @@ rsync -av --delete \
   --exclude='BingSiteAuth.xml' \
   out/ \
   "$DEPLOY_TARGET"
+
+# Sync the repo so GitHub reflects what just went live.
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git add -A
+  if ! git diff --cached --quiet; then
+    git commit -m "${1:-Update site — $(date +%F)}"
+    git push
+  else
+    echo "No git changes to commit."
+  fi
+else
+  echo "Not a git repository — skipping git sync."
+fi
+
+echo "DEPLOYED — remember to reload nginx on the target."

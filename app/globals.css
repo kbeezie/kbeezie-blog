@@ -300,3 +300,10 @@ hr {
   color: #718096;
   margin: 0;
 }
+.discussion-link {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  font-size: 0.95rem;
+}
+.discussion-link a { color: var(--accent); text-decoration: underline; }
