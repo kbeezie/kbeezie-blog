@@ -97,7 +97,13 @@ Not the site — a user. Two different things live under this rung, and they hav
 
 That ceiling is a property of the earlier decision, not luck. It also isn't absolute: it holds against application-level abuse of an account, not against engine-level memory corruption in the interpreter itself. No permission model inside a CMS stops that — which is what [PHP2Shell](/php-defense-in-depth-after-php2shell/) was about.
 
-**A shell user.** The unprivileged account you log in with — the one that has sudo, but where sudo asks for the password. Compromise that and the rules change: it can read and modify every file it owns, replace site code, change what gets served, and its story doesn't stop at one site. What it can't do is execute at a privileged level. If it does get compromised, the fix isn't surgical — kill the user, reset the userspace, restore from backup. And pay attention to two things while doing it: the database dumps, and the time of compromise, so the snapshot you restore predates it.
+**A shell user.** The unprivileged account you log in with — the one that has sudo, but where sudo asks for the password. Compromise that and the rules change: it can read and modify every file it owns, replace site code, change what gets served, and its story doesn't stop at one site.
+
+What a shell-user compromise can reach depends on how it got in. If the vector was a stolen SSH key, the attacker has a way in and no password — sudo still asks, and the environment stays unprivileged. If the vector was the password itself — leaked, reused, or guessed because SSH still accepts password authentication — then the same secret that opened the login opens `sudo`. One password, two doors. The ceiling that looked like "unprivileged" turns out to be root, and the only thing that kept it shut was [turning password authentication off](/hardening-ssh/) before anyone got the password.
+
+That's the argument for key-only SSH put in a way that has teeth: it isn't hygiene, it's the separation of two secrets. The key gets you in. It doesn't get you up.
+
+If the account does get compromised, the fix isn't surgical — kill the user, reset the userspace, restore from backup. And pay attention to two things while doing it: the database dumps, and the time of compromise, so the snapshot you restore predates it.
 
 **The earlier decision:** pool and user isolation. If every site shares one engine and one user, a breached account reaches everything. If they're isolated, it reaches one.
 
