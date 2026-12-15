@@ -1,8 +1,8 @@
 ---
 title: "Privacy"
-date: "2026-05-13 21:04:32"
-summary: ""
-category: ""
+date: "2026-05-13"
+updated: "2026-12-14"
+summary: "What kbeezie.com collects (effectively nothing), what server logs are used for, how automated banning reports work, and what happens when you follow a link to GitHub."
 tags: []
 position: 30
 ---
@@ -25,7 +25,13 @@ Traffic to this site passes through Cloudflare's network for DDoS protection and
 
 ### No third-party content
 
-This site loads no external fonts, analytics scripts, social-media embeds, or advertising networks. All assets — CSS, fonts, images — are served directly from this domain.
+This site loads no external fonts, analytics scripts, social-media embeds, or advertising networks. All assets — CSS, fonts, images — are served directly from this domain. Links to other sites, including GitHub, are plain links: following one is a choice that takes you elsewhere; it does not load that site's content on this page.
+
+### Links to GitHub
+
+Some articles link to a discussion thread on GitHub where you can leave comments, ask questions, or suggest corrections. Nothing is loaded from GitHub when you view an article — the link is a plain outbound link, and choosing to follow it is entirely up to you.
+
+If you do follow it, you leave this site and interact under [GitHub's Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) and [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Any comment you post is public, associated with your GitHub account, and visible to anyone — including the account name and whatever your public GitHub profile shows. This site only links to those discussions; it does not host, store, or process the comments itself.
 
 ### Your rights
 
