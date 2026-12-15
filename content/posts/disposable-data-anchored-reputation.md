@@ -186,13 +186,15 @@ So: Cloudflare holds domain registration and DNS for most of my domains — thei
 
 Not a server at all: the registrar, the DNS, or the mail.
 
-Lose the mail and you can't receive the recovery link from the registrar. Lose the registrar and you can't point the domain at the server you still control. Lose the DNS and the site exists but nothing reaches it. The anchors hold each other up.
+Lose the mail and you lose the recovery link from the registrar — but that's one path, not the only one. If you turned on 2FA, the authenticator is still there. If you saved the recovery codes, they're there when the authenticator isn't. If the registrar has your phone number on file, you have a call or a text. And when all of that fails, there's the manual route: contact support, prove who you are with a government ID and whatever account details you can recall, and wait. Some registrars will do that. Some won't — and not everyone is willing to hand a scan of their ID to a support agent anyway. Nobody should be counting on that path.
+
+Lose the registrar and you can't point the domain at the server you still control. Lose the DNS and the site exists but nothing reaches it. The pieces are independent until you need them, and they're only an anchor if you set them up before you needed them.
 
 The registrar account doesn't even have to be *compromised* for this rung to go badly. It can just be left unlocked. A registrar transfer lock is a checkbox, and it's the difference between someone needing your login to move the domain and someone being able to start the transfer because the lock was never set. DNSSEC is another toggle — without it, DNS answers are only as trustworthy as the path they came over, and the pointer away from your real server can be overridden. Enable DNSSEC. Lock the domain. 
 
 A transfer would be worse than a hijack, because getting it back from wherever it landed may be impossible. Out of the ruins, this is the rung that can take the name with it.
 
-**Recovery here is not "how long."** It's "do I have enough independent proof to get it back at all." Phone verification, 2FA, offline recovery codes — those decide whether this is a bad week or you lose the name.
+**Recovery here is not "how long."** It's "do I have enough independent proof to get it back at all" — and which of those paths was set up *before* you needed one decides whether this is a bad week or you lose the name.
 
 **And this is the one asset on the whole ladder that isn't disposable.** Every other rung can be rebuilt from something. This one has to be proved.
 
