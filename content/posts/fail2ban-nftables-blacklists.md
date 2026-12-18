@@ -286,7 +286,8 @@ bantime   = 604800
 bantime.increment = true
 bantime.factor    = 2
 bantime.formula   = ban.Time * (1<<(ban.Count if ban.Count<8 else 8))
-bantime.maxtime   = 2419200   # 4-week hard cap on exponential growth
+# 4-week hard cap on exponential growth
+bantime.maxtime   = 2419200   
 
 action    = nftables-multiport[name=sshd, port="ssh", protocol=tcp]
             %(action_abuseipdb)s[abuseipdb_category="18,22"]
