@@ -266,7 +266,7 @@ sudo fail2ban-client status
 
 Create `/etc/fail2ban/jail.local`. This overrides the package defaults and survives updates. All four jails go in one file:
 
-```bash
+```ini
 [DEFAULT]
 ignoreip  = 127.0.0.1/8 ::1 YOUR_SERVER_IP YOUR_HOME_RANGE
 
