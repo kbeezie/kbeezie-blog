@@ -89,7 +89,7 @@ cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
 
 Apply these changes one at a time, reloading `sshd` and testing after each:
 
-```bash
+```ssh-config
 # Disable root login entirely
 PermitRootLogin no
 
@@ -136,7 +136,7 @@ Keep your current SSH session open during testing — open a second terminal to 
 
 Moving off port 22 won't stop a determined attacker, but it cuts automated bot noise by 90%+. In `sshd_config`:
 
-```bash
+```ssh-config
 # Listen on the new port first, keep 22 as a safety net
 Port 22
 Port 2222
@@ -173,7 +173,7 @@ sudo dnf install fail2ban      # RHEL/Fedora
 
 Create a local jail override so your settings survive package updates:
 
-```bash
+```ini
 # /etc/fail2ban/jail.local
 [sshd]
 enabled = true
@@ -249,7 +249,7 @@ Block X11 forwarding
 
 Instead of typing long commands every time, create `~/.ssh/config`:
 
-```bash
+```ssh-config
 Host myserver
     HostName yourserver.com
     Port 2222
@@ -284,7 +284,7 @@ ssh -J bastionuser@bastion.example.com targetuser@10.0.0.5
 
 Or in `~/.ssh/config`:
 
-```bash
+```ssh-config
 Host bastion
     HostName bastion.example.com
     User bastionuser
