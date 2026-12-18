@@ -516,7 +516,7 @@ Why batch at 400 entries? nftables processes `add element` commands atomically p
 ### Step 8: Schedule the update
 Add a cron job that runs nightly — 2 AM is a quiet window and doesn't interfere with peak traffic:
 
-```cron
+```bash
 # /etc/cron.d/abuse-blacklist
 0 2 * * * root /usr/local/bin/update-abuse-blacklist.sh > /dev/null 2>&1
 ```
@@ -600,7 +600,7 @@ Hit it through Cloudflare and inspect the response headers. `X-Remote-Addr` shou
 
 **SSH on systemd systems:**  Modern OpenSSH logs authentication failures from `sshd-session`, not `sshd`. If your server uses the systemd backend (the default on Debian/Ubuntu), add this to `/etc/fail2ban/jail.d/defaults-debian.conf`:
 
-```bash
+```ssh-config
 [sshd]
 backend = systemd
 journalmatch = _SYSTEMD_UNIT=ssh.service + _COMM=sshd + _COMM=sshd-session
