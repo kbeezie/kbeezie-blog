@@ -516,7 +516,7 @@ Why batch at 400 entries? nftables processes `add element` commands atomically p
 ### Step 8: Schedule the update
 Add a cron job that runs nightly — 2 AM is a quiet window and doesn't interfere with peak traffic:
 
-```bash
+```cron
 # /etc/cron.d/abuse-blacklist
 0 2 * * * root /usr/local/bin/update-abuse-blacklist.sh > /dev/null 2>&1
 ```
